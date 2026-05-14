@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLICE CHASE ESCAPE</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       WELCOME / START SCREEN
+  ══════════════════════════════════════════ -->
+  <div id="welcome-screen">
+    <div class="scanlines"></div>
+    <div class="grid-bg"></div>
+
+    <!-- Animated title -->
+    <div class="title-block">
+      <div class="title-top">POLICE</div>
+      <div class="title-divider">
+        <span class="siren-light red"></span>
+        <span class="badge">⬡</span>
+        <span class="siren-light blue"></span>
+      </div>
+      <div class="title-bottom">CHASE ESCAPE</div>
+      <div class="subtitle">NIGHT CITY — NEON DISTRICT</div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-card">
+      <div class="form-header">INITIALIZE DRIVER PROFILE</div>
+      <div class="form-group">
+        <label for="username">DRIVER ALIAS</label>
+        <input type="text" id="username" placeholder="Enter your alias..." maxlength="20" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="age">AGE</label>
+        <input type="number" id="age" placeholder="Your age..." min="1" max="120" />
+      </div>
+      <button id="start-btn" disabled>
+        <span class="btn-text">START ENGINE</span>
+        <span class="btn-glow"></span>
+      </button>
+      <div class="form-note">⚠ This game contains fast driving and police chases. Play responsibly.</div>
+    </div>
+
+    <!-- Decorative corners -->
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       GAME CONTAINER
+  ══════════════════════════════════════════ -->
+  <div id="game-container" style="display:none;">
+
+    <!-- Three.js canvas target -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ── HUD ── -->
+    <div id="hud">
+      <!-- Wanted Stars -->
+      <div id="wanted-panel">
+        <div class="hud-label">WANTED</div>
+        <div id="stars-row">
+          <span class="star" id="star-1">★</span>
+          <span class="star" id="star-2">★</span>
+          <span class="star" id="star-3">★</span>
+          <span class="star" id="star-4">★</span>
+          <span class="star" id="star-5">★</span>
+        </div>
+      </div>
+
+      <!-- Health -->
+      <div id="health-panel">
+        <div class="hud-label">INTEGRITY</div>
+        <div class="bar-track">
+          <div id="health-bar" class="bar-fill health"></div>
+        </div>
+        <div id="health-val">100%</div>
+      </div>
+
+      <!-- Nitro -->
+      <div id="nitro-panel">
+        <div class="hud-label">NITRO</div>
+        <div class="bar-track">
+          <div id="nitro-bar" class="bar-fill nitro"></div>
+        </div>
+      </div>
+
+      <!-- Speed -->
+      <div id="speed-panel">
+        <div id="speed-val">0</div>
+        <div class="hud-label">KM/H</div>
+      </div>
+
+      <!-- Score -->
+      <div id="score-panel">
+        <div class="hud-label">SCORE</div>
+        <div id="score-val">0</div>
+      </div>
+
+      <!-- Player name badge -->
+      <div id="player-badge">
+        <span id="player-name-hud"></span>
+      </div>
+    </div>
+
+    <!-- ── SIREN OVERLAY (flashes during chase) ── -->
+    <div id="siren-overlay"></div>
+
+    <!-- ── POPUP MESSAGES ── -->
+    <!-- Free roam hint -->
+    <div id="msg-freeroam" class="game-msg freeroam-msg">
+      <div class="msg-icon">🚗</div>
+      <div class="msg-title">FREE ROAM MODE</div>
+      <div class="msg-body">Hit other cars to start the police chase<br>or roam freely through the city</div>
+      <div class="msg-sub">WASD / Arrows = Drive &nbsp;·&nbsp; SPACE = Handbrake &nbsp;·&nbsp; SHIFT = Nitro</div>
+    </div>
+
+    <!-- Floating instruction (smaller, persistent for a while) -->
+    <div id="msg-instruction" class="floating-tip">
+      💡 Ram into civilian cars to trigger pursuit · Stay hidden in tunnels to lose the cops
+    </div>
+
+    <!-- Police chase start — DRAMATIC -->
+    <div id="msg-chase" class="game-msg chase-msg" style="display:none;">
+      <div class="chase-alert">⚠ ALERT ⚠</div>
+      <div class="chase-title">THE POLICE<br>STARTED TO<br>CHASE YOU!</div>
+      <div class="chase-sub">ESCAPE NOW!</div>
+      <div class="chase-stars">★ ★ ★ ★ ★</div>
+    </div>
+
+    <!-- Game Over -->
+    <div id="game-over-screen" style="display:none;">
+      <div class="go-content">
+        <div class="go-title">BUSTED</div>
+        <div class="go-sub" id="go-reason">You were caught by the police.</div>
+        <div class="go-stats">
+          <div><span class="gs-label">DRIVER</span><span id="go-name">—</span></div>
+          <div><span class="gs-label">SCORE</span><span id="go-score">0</span></div>
+          <div><span class="gs-label">TOP SPEED</span><span id="go-speed">0 km/h</span></div>
+        </div>
+        <button id="restart-btn">PLAY AGAIN</button>
+      </div>
+    </div>
+
+  </div><!-- /#game-container -->
+
+  <!-- Load game scripts -->
+  <script src="game.js"></script>
+</body>
+</html>
